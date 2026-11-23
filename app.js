@@ -313,6 +313,19 @@ Object.entries(WARD_INDICATORS).forEach(([k, ind]) => WARD_YEARS.forEach((y) => 
   THEMES[`bw_${k}_${y}`] = { region: "ni", compareOnly: true, group: `Belfast by ward, 1971–2021 · ${ind.label}`, label: `Belfast wards, ${y} · ${ind.label}`, series: `bw_${k}`, year: y,
     src: "bw", field: `${k}_${y}`, breaks: ind.breaks, colors: ind.colors, labels: ind.labels, unit: ind.unit, note: `${ind.note}. ${y}, 1993 ward boundaries${y === "2021" ? " (2021 data zones given to the ward covering most of each; Cherryvalley has none)" : ""}` };
 }));
+// Belfast's 15 old wards (1896–1973) at the 1937, 1951, 1961 and 1971 censuses: boundaries traced from a 1914 ward map and fitted to the
+// 1911 electoral divisions, so approximate (most wards within 10% of their official 1961 acreage)
+const OLD_WARD_YEARS = ["1937", "1951", "1961", "1971"];
+const OLD_WARD_INDICATORS = {
+  rc: { label: "Religion: Catholic share of residents", breaks: [20, 40, 60, 80], colors: THEMES.community.colors,
+    labels: ["Under 20% Catholic", "20–40% Catholic", "40–60% Catholic", "60–80% Catholic", "Over 80% Catholic"],
+    note: "Roman Catholics as a share of all residents. In 1971 many did not state a religion (16% citywide), so 1971 shares are minimums" },
+  notstated: { label: "Religion: other or not stated", breaks: [5, 10, 15, 20], colors: THEMES.no_background.colors, note: "Share of residents of another religion or not stating one" },
+};
+Object.entries(OLD_WARD_INDICATORS).forEach(([k, ind]) => OLD_WARD_YEARS.forEach((y) => {
+  THEMES[`bwo_${k}_${y}`] = { region: "ni", compareOnly: true, group: `Belfast by old ward, 1937–1971 · ${ind.label}`, label: `Belfast old wards, ${y} · ${ind.label}`, series: `bwo_${k}`, year: y,
+    src: "bwo", field: `${k}_${y}`, breaks: ind.breaks, colors: ind.colors, labels: ind.labels, unit: ind.unit, note: `${ind.note}. ${y}, the 15 wards of 1896–1973 (boundaries approximate)` };
+}));
 // Did a ward's community make-up freeze or change, 1971-2021? From its Catholic share (of Catholics and Protestants) at each census
 const TRAJECTORIES = [
   ["Over 90% Protestant at every census from 1991", "#5e3c99"],
@@ -447,7 +460,30 @@ const REGIONS = {
   us: { name: "US border", bounds: L.latLngBounds([25.4, -117.8], [33.4, -96.6]), minZoom: 7, home: [[31.6, -106.75], [31.95, -106.15]] },
   hw: { name: "Hadrian's Wall", bounds: L.latLngBounds([54.4, -3.8], [55.8, -1.3]), minZoom: 8, home: [[54.94, -1.78], [55.02, -1.55]] },
   mx: { name: "Mexican border", bounds: L.latLngBounds([25.4, -117.8], [33.4, -96.6]), minZoom: 7, home: [[31.6, -106.75], [31.95, -106.15]] },
+  be: { name: "Berlin", bounds: L.latLngBounds([52.33, 13.08], [52.68, 13.77]), minZoom: 10, home: [[52.47, 13.3], [52.56, 13.5]] },
 };
+// Berlin: planning areas (542 LOR, 2021) and district regions (143), each wholly in former East or West Berlin
+const BE_PLR_INDICATORS = {
+  unemp: { label: "Jobs: unemployed on basic income support (SGB II)", breaks: [2, 4, 6, 9], colors: THEMES.unemp.colors, note: "Unemployed people receiving basic income support (SGB II) as a share of residents aged 15 to retirement age, 31 December" },
+  transfer: { label: "Income: living on benefits (SGB II and XII)", breaks: [5, 10, 20, 30], colors: THEMES.income.colors, note: "Residents receiving basic income support or social assistance (SGB II and XII) as a share of all residents, 31 December" },
+  childpov: { label: "Income: children under 15 on basic income support", breaks: [10, 20, 35, 50], colors: THEMES.income.colors, note: "Children under 15 living in households on basic income support (SGB II), 31 December" },
+};
+["2020", "2022", "2024"].forEach((y) => Object.entries(BE_PLR_INDICATORS).forEach(([k, ind]) => {
+  THEMES[`be_${k}_${y}`] = { region: "be", compareOnly: y !== "2024", group: y === "2024" ? null : `Berlin planning areas, 2020–2024 · ${ind.label}`, label: `Berlin planning areas, ${y} · ${ind.label}`,
+    series: `be_${k}`, year: y, kind: "register", src: "bep", field: `${k}_${y}`, breaks: ind.breaks, colors: ind.colors, note: `${ind.note} ${y}. Each area lies wholly in former East or West Berlin` };
+}));
+const BE_CRIME_INDICATORS = {
+  kiez: { label: "Crime: neighbourhood offences per 100,000 residents", breaks: [2000, 2500, 3000, 4000], note: "The police's 'Kieztaten': robbery, assault, burglary, car and bicycle theft, arson, damage and graffiti in public space" },
+  assault: { label: "Crime: assaults per 100,000 residents", breaks: [700, 1000, 1300, 2000], note: "All recorded assaults" },
+  burglary: { label: "Crime: home burglaries per 100,000 residents", breaks: [150, 250, 350, 500], note: "Recorded burglaries of homes" },
+  total: { label: "Crime: all recorded offences per 100,000 residents", breaks: [6000, 9000, 12000, 20000], note: "All recorded offences; very high in the centre, where offences are many and residents few" },
+};
+for (let y = 2016; y <= 2025; y++) Object.entries(BE_CRIME_INDICATORS).forEach(([k, ind]) => {
+  THEMES[`bec_${k}_${y}`] = { region: "be", compareOnly: y !== 2025, group: y === 2025 ? null : `Berlin district regions, 2016–2025 · ${ind.label}`, label: `Berlin district regions, ${y} · ${ind.label}`,
+    series: `bec_${k}`, year: String(y), kind: "police figures", src: "bebzr", field: `${k}_${y}`, breaks: ind.breaks, colors: THEMES.unemp.colors, unit: "per 100,000",
+    labels: [`Under ${ind.breaks[0].toLocaleString("en")}`, ...ind.breaks.slice(0, -1).map((x, i) => `${x.toLocaleString("en")}–${ind.breaks[i + 1].toLocaleString("en")}`), `${ind.breaks[ind.breaks.length - 1].toLocaleString("en")} and over per 100,000`],
+    note: `${ind.note}, ${y}, by place of offence, per 100,000 residents. Each region lies wholly in former East or West Berlin` };
+});
 function themeColor(th, v) {
   if (v == null) return "#cccccc";
   let i = th.breaks.findIndex((b) => v < b);
@@ -553,7 +589,7 @@ function loadThemeData(src) {
       return fc;
     });
   }
-  if (!themeData[src]) themeData[src] = fetch({ sa: "data/ni-deprivation.json", dz: "data/ni-census-dz.json", hw: "data/hadrian-lsoa.json", hwp: "data/hadrian-parishes.json", us: "data/us-border-tracts.json", county: "data/us-border-counties.json", mx: "data/mx-border-municipalities.json", mxageb: "data/mx-border-ageb.json" }[src]).then((r) => r.json());
+  if (!themeData[src]) themeData[src] = fetch({ sa: "data/ni-deprivation.json", dz: "data/ni-census-dz.json", hw: "data/hadrian-lsoa.json", hwp: "data/hadrian-parishes.json", bwo: "data/belfast-wards-1937.json", bep: "data/berlin-plr.json", bebzr: "data/berlin-bzr.json", us: "data/us-border-tracts.json", county: "data/us-border-counties.json", mx: "data/mx-border-municipalities.json", mxageb: "data/mx-border-ageb.json" }[src]).then((r) => r.json());
   return themeData[src];
 }
 const NISRA_DZ_REFS = [
@@ -581,6 +617,11 @@ const BELFAST_WARD_REFS = [
   "Northern Ireland Statistics and Research Agency (2013) Census 2011 Key Statistics and Quick Statistics, electoral wards. Available at: https://www.nisra.gov.uk/publications/2011-census-key-statistics-wards-and-small-areas-northern-ireland (Accessed: 19 November 2026).",
   "Northern Ireland Statistics and Research Agency (2023) Census 2021 Flexible Table Builder, by Data Zone (each zone given to the 1993 ward covering most of it). Available at: https://build.nisra.gov.uk/ (Accessed: 19 November 2026).",
   "Ordnance Survey of Northern Ireland (2025) OSNI Open Data – Largescale Boundaries – Wards (1993). Open Government Licence. Available at: https://www.data.gov.uk/dataset/aa140654-cbd8-45b9-82ed-4aeb05725929/osni-open-data-largescale-boundaries-wards-1993 (Accessed: 18 November 2026). Simplified to about 6 m.",
+];
+const BELFAST_OLD_WARD_REFS = [
+  "General Register Office (Northern Ireland) (1938; 1953; 1965; 1975) Census of Population of Northern Ireland: County Borough of Belfast reports, 1937, 1951, 1961 and 1971. Belfast: HMSO. Available at: https://www.nisra.gov.uk/statistics/census/2011-and-earlier-censuses (Accessed: 9 November 2026).",
+  "MrPenguin21 (2020) Belfast Corporation Election 1914 (Ward Results) [map]. Wikimedia Commons, CC BY-SA 4.0. Available at: https://commons.wikimedia.org/wiki/File:Belfast_Corporation_Election_1914_(Ward_Results).svg (Accessed: 21 November 2026). Ward outlines traced from this map; the traced boundaries are shared under the same licence.",
+  "Central Statistics Office and Tailte Éireann (2024) Census 1911 District Electoral Divisions. CSO, CC BY 4.0 (Northern Ireland boundaries partly from © OpenStreetMap contributors, ODbL). Available at: https://www.arcgis.com/home/item.html?id=13529b9d3f1648c8940179a00b6f7d9d (Accessed: 21 November 2026). Used to place the traced wards; in 1911 Belfast's electoral divisions were its wards.",
 ];
 const HADRIAN_PARISH_REFS = [
   "Schürer, K. and Higgs, E. (2014) Integrated Census Microdata (I-CeM), 1851-1911 [data collection]. UK Data Service. SN: 7481. Extract for the border counties; only parish totals and shares are shown (Accessed: 20 November 2026).",
@@ -1771,9 +1812,11 @@ function belfastHistoryHtml() {
       <tbody>${rows}<tr class="hist-total"><th>Whole city</th>${HIST_YEARS.map((y) => `<td>${c[y].rc_pct}</td>`).join("")}<td>${c["1971"].pop.toLocaleString("en")}</td><td>${c.male_unemp_1971}</td></tr></tbody>
     </table></div>
     <p class="fiche-text">Segregation index across wards (Catholics against everyone else; 0 = evenly mixed, 1 = fully separate): ${HIST_YEARS.map((y) => `${y}: ${c[y].dissimilarity_rc_nonrc}`).join("; ")}.</p>
+    <button type="button" class="compare-btn compare-maps-btn" data-layer-compare="ni" data-play="bwo_rc">▶ Play the old ward maps over time, 1937–1971</button>
+    <p class="cite">The ward map is approximate: no digitised boundaries of the old wards were found, so they were traced from a 1914 ward map (MrPenguin21, 2020) and fitted to Ireland's 1911 electoral divisions (CSO and Tailte Éireann, 2024). Twelve of the 15 traced wards are within 10% of their official 1961 acreage; Pottinger and Victoria come out smaller (Victoria gained land reclaimed from the lough) and St George's larger.</p>
     <p class="cite">In 1971 many people did not state a religion (${c["1971"].not_stated_other_pct}% "other or not stated" citywide, ${belfastHistory.wards.Falls["1971"].not_stated_other_pct}% in Falls), so that year's Catholic shares are minimums. The censuses did not ask about income. Female unemployment is not shown because the scanned table is unreadable for several wards.</p>
-    <p class="cite">In-text: (General Register Office, 1938; 1953; 1965; 1975)</p>
-    <ol class="refs"><li>General Register Office (Northern Ireland) (1938; 1953; 1965; 1975) Census of Population of Northern Ireland: County Borough of Belfast reports, 1937, 1951, 1961 and 1971. Belfast: HMSO. Available at: https://www.nisra.gov.uk/statistics/census/2011-and-earlier-censuses (Accessed: 9 November 2026).</li></ol>
+    <p class="cite">In-text: (General Register Office, 1938; 1953; 1965; 1975; MrPenguin21, 2020; CSO and Tailte Éireann, 2024)</p>
+    <ol class="refs">${BELFAST_OLD_WARD_REFS.map((r) => `<li>${r}</li>`).join("")}</ol>
   </details>`;
 }
 // Belfast by ward, 1971–2021: 1971–1991 summed from the 100 m census grid squares (Shuttleworth and Lloyd, UK Data Service SN 5672)
@@ -2040,7 +2083,7 @@ function twoLineSvg(id, s, opt) {
   const grid = ticks.map((v) => `<line class="nij-grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="nij-axis" x="${L - 4}" y="${y(v) + 3}" text-anchor="end">${opt.yFmt(v)}</text>`).join("");
   const xt = opt.xTicks.map((v) => `<text class="nij-axis" x="${x(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`).join("");
   const path = (o) => Object.entries(o).map(([k, v]) => [Number(k), v]).filter(([k]) => k >= x0 && k <= x1).sort((p, q) => p[0] - q[0])
-    .map(([k, v], i, arr) => `${i === 0 || k - arr[i - 1][0] > 1 ? "M" : "L"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
+    .map(([k, v], i, arr) => `${i === 0 || k - arr[i - 1][0] > (opt.maxGap || 1) ? "M" : "L"}${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("");
   const marks = (opt.marks || []).filter((m) => m.year >= x0 && m.year <= x1).map((m) => `<line class="mlc-mark" x1="${x(m.year)}" x2="${x(m.year)}" y1="${T}" y2="${H - B}"/><text class="mlc-marklabel" x="${x(m.year) + 2}" y="${T + 8}">${m.year}</text>`).join("");
   return `<svg class="nij-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${opt.aria}">${grid}${xt}${marks}
     <path class="nat-line nij-c" d="${path(s.natB)}"/><path class="nat-line nij-p" d="${path(s.natA)}"/>
@@ -2275,6 +2318,69 @@ function hadrianGridHtml() {
     <ol class="refs">${POPCHANGE_REFS.map((r) => `<li>${r}</li>`).join("")}</ol>
   </details>`;
 }
+// East and West Berlin along the wall: before (1946–1961), during (1961–1989) and after (1990 to today)
+let berlinSides = null;
+fetch("data/berlin-sides.json").then((r) => r.json()).then((d) => { berlinSides = d; }).catch(() => {});
+const BERLIN_REFS = {
+  wall: "Forum für Geschichte und Gegenwart e.V. and Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin (2025) Verlauf der Berliner Mauer, 1989 [WFS]. Geoportal Berlin, Datenlizenz Deutschland – Zero – Version 2.0. Available at: https://gdi.berlin.de/services/wfs/berlinermauer (Accessed: 21 November 2026).",
+  ortsteile: "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin (2026) ALKIS Berlin Ortsteile [WFS]. Geoportal Berlin, Datenlizenz Deutschland – Zero – Version 2.0. Available at: https://gdi.berlin.de/services/wfs/alkis_ortsteile (Accessed: 21 November 2026). Used to place each area in former East or West Berlin.",
+  lor: "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin (2021; 2019) Lebensweltlich orientierte Räume (LOR): Planungsräume und Bezirksregionen 2021 and 2019 [WFS]. Geoportal Berlin. Available at: https://gdi.berlin.de/services/wfs/lor_2021 (Accessed: 21 November 2026).",
+  mss: "Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen Berlin (2019; 2021; 2023; 2025) Monitoring Soziale Stadtentwicklung: Index-Indikatoren auf Planungsraum-Ebene, Berichte 2019, 2021, 2023 und 2025. Available at: https://www.berlin.de/sen/stadt/stadtdaten/stadtwissen/monitoring-soziale-stadtentwicklung/ (Accessed: 21 November 2026).",
+  crime: "Polizei Berlin (2026) Kriminalitätsatlas Berlin: Fallzahlen und Häufigkeitszahlen 2016–2025 nach Bezirksregionen. CC BY-SA. Available at: https://daten.berlin.de/datensaetze/kriminalitatsatlas-berlin (Accessed: 21 November 2026).",
+  gssa: "Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin (2022) Gesundheits- und Sozialstrukturatlas Berlin 2022: Indexwerte auf Ebene der Bezirksregionen. CC BY. Available at: https://daten.berlin.de/ (Accessed: 21 November 2026).",
+  life: "Senatsverwaltung für Wissenschaft, Gesundheit und Pflege Berlin (2024) Antwort auf die Schriftliche Anfrage 19/20039: Lebenserwartung in Berlin. Abgeordnetenhaus Berlin, Drucksache 19/20039. Available at: https://pardok.parlament-berlin.de/starweb/adis/citat/VT/19/SchrAnfr/S19-20039.pdf (Accessed: 21 November 2026).",
+  income: "Amt für Statistik Berlin-Brandenburg (2025) Statistischer Bericht A I 10 / A I 11 / A VI 2 – j/24: Ergebnisse des Mikrozensus im Land Berlin 2024 (Erstergebnis), table 7.5. Potsdam. Available at: https://download.statistik-berlin-brandenburg.de/e5a88f61949ce1dc/6541131bf63f/SB_A01-10-00_2024j01_BE.pdf (Accessed: 21 November 2026).",
+  afs100: "Amt für Statistik Berlin-Brandenburg (2020) 100 Jahre Groß-Berlin. Potsdam. Available at: https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/BBMonografie_derivate_00000068/100jahregrossberlin.pdf (Accessed: 21 November 2026).",
+  refugees: "Rytlewski, R. and Opp de Hipt, M. (eds.) (1987) Die Deutsche Demokratische Republik in Zahlen 1945/1949–1980. Munich: Beck, p. 28; reproduced in German History in Documents and Images (GHI Washington), document 4080. Available at: https://germanhistorydocs.org/de/die-besatzungszeit-und-die-entstehung-zweier-staaten-1945-1961/ghdi:document-4080 (Accessed: 21 November 2026).",
+  pop: "Statistisches Landesamt Berlin (1946–1989) population counts and estimates for Berlin (West); Staatliche Zentralverwaltung für Statistik der DDR (1946–1989) Statistisches Jahrbuch der DDR, for Berlin (Ost); as tabulated in Wikipedia (n.d.) West-Berlin and Ost-Berlin. Available at: https://de.wikipedia.org/wiki/West-Berlin and https://de.wikipedia.org/wiki/Ost-Berlin (Accessed: 21 November 2026).",
+};
+function berlinSidesHtml() {
+  const d = berlinSides;
+  if (!d) return "";
+  const f = (v) => (v == null ? "–" : v.toLocaleString("en"));
+  const pct = (v) => (v == null ? "–" : `${v.toFixed(1)}%`);
+  const chart = (id, a, b, opt) => `<div class="nij-wrap tlc-wrap">${twoLineSvg(id, { a, b, natA: {}, natB: {} }, { na: "", nb: "", la: "East", lb: "West", maxGap: 10, ...opt })}<div class="nij-tip" hidden></div></div>`;
+  const ser = (fn) => ["East", "West"].map((sd) => Object.fromEntries(Object.keys(d.crime).map((y) => [y, fn(d.crime[y][sd])])));
+  const mser = (k) => ["East", "West"].map((sd) => Object.fromEntries(Object.keys(d.mss).map((y) => [y, d.mss[y][sd].All[k]])));
+  const [pe, pw] = [d.population.East, d.population.West];
+  const ref = d.refugees;
+  const BANDS = ["Within 1 km of the wall", "1–3 km", "Over 3 km", "All"];
+  const bandRows = BANDS.map((b) => `<tr${b === "All" ? ' class="hist-total"' : ""}><th>${b === "All" ? "Whole side" : b}</th>${["East", "West"].map((sd) => `<td>${pct(d.mss["2024"][sd][b].unemp)}</td><td>${pct(d.mss["2024"][sd][b].childpov)}</td><td>${f(d.crime["2025"][sd][b].kiez)}</td>`).join("")}</tr>`).join("");
+  const mean = (y, bs, i) => (bs.reduce((s, b) => s + d.life[y][b][i], 0) / bs.length).toFixed(1);
+  const lifeRows = Object.keys(d.life).map((y) => `<tr><th>${y}</th><td>${mean(y, d.east_districts, 0)}</td><td>${mean(y, d.west_districts, 0)}</td><td>${mean(y, d.east_districts, 1)}</td><td>${mean(y, d.west_districts, 1)}</td></tr>`).join("");
+  const inc = d.income2024;
+  const [ue, uw] = mser("unemp"), [ce, cw] = mser("childpov");
+  const [ke, kw] = ser((r) => r.All.kiez), [ae, aw] = ser((r) => r.All.assault), [be, bw] = ser((r) => r.All.burglary);
+  const near = (sd, k) => d.mss["2024"][sd]["Within 1 km of the wall"][k];
+  return `<details>
+    <summary>East and West Berlin along the wall: before, during and after</summary>
+    <p class="fiche-text">The line is the front wall as it stood on aerial photographs of April 1989; 52.8 km of it ran between East and West Berlin, the rest between West Berlin and East Germany. After 1990 each of Berlin's 542 planning areas and 143 district regions still lies wholly on one side of the old line, so the two halves can be compared today. <span class="nij-key nij-p"></span>East <span class="nij-key nij-c"></span>West. Hover over the charts for each year.</p>
+    ${playButtonHtml("be")}
+    <p class="fiche-text"><strong>Before the wall, 1946–1961.</strong> People could still cross the sector boundary. West Berlin registered 316,000 people moving in from East Berlin between 1949 and 1961, and 75,000 moving the other way; in 1953, the year of the uprising, 270,000 people from the rest of East Germany moved to West Berlin (Amt für Statistik Berlin-Brandenburg, 2020). Most went on to West Germany: ${f(Object.values(ref).reduce((s, v) => s + v, 0) * 1000)} people fled East Germany for West Germany and West Berlin from 1949 to 1962, ${f(ref["1953"] * 1000)} in 1953 alone (Rytlewski and Opp de Hipt, 1987). East Berlin's population fell from ${f(pe["1950"])} in 1950 to ${f(pe["1961"])} in 1961, while West Berlin's rose to ${f(pw["1956"])} in 1956.</p>
+    ${chart("be_pop", pe, pw, { x0: 1946, x1: 1990, xTicks: [1950, 1960, 1970, 1980, 1990], marks: [{ year: 1961 }, { year: 1989 }], yFmt: (v) => `${(v / 1e6).toFixed(1)}m`, fmt: (v) => v.toLocaleString("en"), aria: `Population of East and West Berlin, 1946 to 1989: ${f(pe["1989"])} and ${f(pw["1989"])} in 1989` })}
+    <p class="cite">Population (censuses and official estimates, so the line jumps at the 1987 West Berlin census, which found 7% more people than estimated).</p>
+    <div class="nij-wrap tlc-wrap">${twoLineSvg("be_ref", { a: Object.fromEntries(Object.entries(ref).map(([y, v]) => [y, v * 1000])), b: {}, natA: {}, natB: {} }, { x0: 1949, x1: 1962, xTicks: [1950, 1955, 1960], marks: [{ year: 1961 }], yFmt: (v) => `${Math.round(v / 1000)}k`, fmt: (v) => v.toLocaleString("en"), la: "Refugees from East Germany", lb: "", na: "", nb: "", aria: "Refugees from East Germany to West Germany and West Berlin each year, 1949 to 1962" })}<div class="nij-tip" hidden></div></div>
+    <p class="cite">Refugees from East Germany (including East Berlin) to West Germany and West Berlin each year, 1949–1962: people who asked for recognition or emergency admission within six months of arriving.</p>
+    <p class="fiche-text"><strong>The wall years, 1961–1989.</strong> Moving across was almost impossible. West Berlin still gained 116,000 people from East Germany between 1963 and 1988 on balance, about half of them from East Berlin, and in 1989 26,000 people moved from East to West Berlin (Amt für Statistik Berlin-Brandenburg, 2020). In West Berlin unemployment had reached almost 300,000 in 1950 after the blockade; once the wall cut off commuters from the East it fell below 10,000 from the mid-1960s to the early 1970s. East Berlin published no unemployment: work was a right and a duty. No comparable income, crime or health figures for the two halves were found in the sources checked.</p>
+    <p class="fiche-text"><strong>After the wall, 1990 to today.</strong> The gap now runs the other way along the old line. The East side of the former wall strip (Mitte, Prenzlauer Berg, Friedrichshain) is now better off on these measures than the West side (Wedding, Kreuzberg, northern Neukölln, Tiergarten, Moabit): within 1 km of the wall, ${pct(near("West", "unemp"))} of working-age residents in the West were unemployed and on basic income support in 2024, against ${pct(near("East", "unemp"))} in the East, and ${pct(near("West", "childpov"))} of children against ${pct(near("East", "childpov"))}. Further out the two sides are much closer.</p>
+    <div class="hist-wrap"><table class="hist-table"><thead><tr><th rowspan="2">Distance from the wall</th><th colspan="3">East</th><th colspan="3">West</th></tr><tr><th>Unemployed (SGB II) 2024</th><th>Children on income support 2024</th><th>Neighbourhood crime per 100,000, 2025</th><th>Unemployed (SGB II) 2024</th><th>Children on income support 2024</th><th>Neighbourhood crime per 100,000, 2025</th></tr></thead><tbody>${bandRows}</tbody></table></div>
+    <p class="fiche-text"><strong>Jobs and poverty</strong>, whole sides, 2018–2024: unemployed people on basic income support (SGB II), share of residents aged 15 to retirement age</p>
+    ${chart("be_unemp", ue, uw, { x0: 2018, x1: 2024, xTicks: [2018, 2020, 2022, 2024], yFmt: (v) => `${v}%`, fmt: (v) => `${v.toFixed(1)}%`, aria: `Unemployment on basic income support, East and West Berlin, 2018 to 2024: ${ue["2024"]}% and ${uw["2024"]}% in 2024` })}
+    <p class="fiche-text">Children under 15 in households on basic income support</p>
+    ${chart("be_childpov", ce, cw, { x0: 2018, x1: 2024, xTicks: [2018, 2020, 2022, 2024], yFmt: (v) => `${v}%`, fmt: (v) => `${v.toFixed(1)}%`, aria: `Child poverty, East and West Berlin, 2018 to 2024: ${ce["2024"]}% and ${cw["2024"]}% in 2024` })}
+    <p class="fiche-text"><strong>Income</strong>, 2024: in the four districts wholly in the former East, ${pct(inc.East.under1500)} of households had a net income under €1,500 a month and ${pct(inc.East.from4000)} €4,000 or more; in the six wholly in the former West, ${pct(inc.West.under1500)} and ${pct(inc.West.from4000)} (Amt für Statistik Berlin-Brandenburg, 2025). The two districts that straddle the line, Mitte and Friedrichshain-Kreuzberg, are left out.</p>
+    <p class="fiche-text"><strong>Crime</strong>, whole sides, 2016–2025, per 100,000 residents, by where the offence happened. Neighbourhood offences (the police's "Kieztaten": street robbery, assault, burglary, vehicle and bicycle theft, arson, damage and graffiti):</p>
+    ${chart("be_kiez", ke, kw, { x0: 2016, x1: 2025, xTicks: [2016, 2019, 2022, 2025], yFmt: (v) => f(v), fmt: (v) => v.toLocaleString("en"), aria: `Neighbourhood crime per 100,000 residents, East and West Berlin, 2016 to 2025: ${f(ke["2025"])} and ${f(kw["2025"])} in 2025` })}
+    <p class="fiche-text">Assaults</p>
+    ${chart("be_assault", ae, aw, { x0: 2016, x1: 2025, xTicks: [2016, 2019, 2022, 2025], yFmt: (v) => f(v), fmt: (v) => v.toLocaleString("en"), aria: `Assaults per 100,000 residents, East and West Berlin, 2016 to 2025: ${f(ae["2025"])} and ${f(aw["2025"])} in 2025` })}
+    <p class="fiche-text">Home burglaries</p>
+    ${chart("be_burglary", be, bw, { x0: 2016, x1: 2025, xTicks: [2016, 2019, 2022, 2025], yFmt: (v) => f(v), fmt: (v) => v.toLocaleString("en"), aria: `Home burglaries per 100,000 residents, East and West Berlin, 2016 to 2025: ${f(be["2025"])} and ${f(bw["2025"])} in 2025` })}
+    <p class="fiche-text"><strong>Health.</strong> Life expectancy at birth, average of the districts wholly in the former East (${d.east_districts.join(", ")}) and wholly in the former West (${d.west_districts.join(", ")}); figures below district level are not published. On the city's health and social index (2022, data for 2019), the East scores better overall (${d.gssa.GESIx_2022.East} against ${d.gssa.GESIx_2022.West}; 0 is the city average, higher is better) but slightly worse on its health sub-index (${d.gssa.DIII_2022.East} against ${d.gssa.DIII_2022.West}).</p>
+    <div class="hist-wrap"><table class="hist-table"><thead><tr><th>Years</th><th>Women, East</th><th>Women, West</th><th>Men, East</th><th>Men, West</th></tr></thead><tbody>${lifeRows}</tbody></table></div>
+    <p class="cite">How to read it: unemployment here counts only people on basic income support (SGB II), not all unemployed. Crime counts offences where they happened, so rates are high where many people visit and few live. 2018 uses the planning areas of 2006–2020, later years those of 2021; both respect the old line. Distances are from each area to the nearest stretch of the wall between East and West Berlin. In-text: (Forum für Geschichte und Gegenwart and SenSBW, 2025; SenSBW, 2019–2025; Polizei Berlin, 2026; SenWGP, 2022; 2024; Amt für Statistik Berlin-Brandenburg, 2020; 2025; Rytlewski and Opp de Hipt, 1987)</p>
+    <ol class="refs">${Object.values(BERLIN_REFS).map((r) => `<li>${r}</li>`).join("")}</ol>
+  </details>`;
+}
 function hadrianSidesHtml() {
   if (!hadrianSummary) return "";
   const s = hadrianSummary;
@@ -2357,9 +2463,9 @@ function themePickerHtml(regions) {
 
 // Side-by-side maps: the same area shown two to four times, each with its own neighbourhood theme.
 // The maps move together; hovering an area shows its value. Opened from the theme picker in a card.
-const COMPARE_GROUPS = { ni: ["ni"], hw: ["hw"], us: ["us", "mx"], mx: ["us", "mx"] };
-const COMPARE_DEFAULTS = { hw: ["hwg_unemp_1971", "hwg_unemp_1981", "hwg_born_abroad_1971", "hwg_born_abroad_2011"], ni: ["community", "unemp", "income", "prof"], us: ["us_income", "mx_employed", "us_hisp", "mx_cath"] };
-const THEME_REFS = { hwp: () => HADRIAN_PARISH_REFS, hwg: () => POPCHANGE_REFS, hw: () => HADRIAN_REFS, bw: () => BELFAST_WARD_REFS, sa: () => NISRA_SA_REFS, dz: () => NISRA_DZ_REFS, us: () => US_ACS_REFS, county: () => US_RELIGION_REFS, mxageb: () => [...MX_AGEB_REFS, ...MX_REFS] };
+const COMPARE_GROUPS = { ni: ["ni"], hw: ["hw"], us: ["us", "mx"], mx: ["us", "mx"], be: ["be"] };
+const COMPARE_DEFAULTS = { be: ["be_unemp_2024", "be_childpov_2024", "bec_kiez_2025", "bec_assault_2025"], hw:["hwg_unemp_1971", "hwg_unemp_1981", "hwg_born_abroad_1971", "hwg_born_abroad_2011"], ni: ["community", "unemp", "income", "prof"], us: ["us_income", "mx_employed", "us_hisp", "mx_cath"] };
+const THEME_REFS = { bep: () => [BERLIN_REFS.mss, BERLIN_REFS.lor, BERLIN_REFS.wall, BERLIN_REFS.ortsteile], bebzr: () => [BERLIN_REFS.crime, BERLIN_REFS.lor, BERLIN_REFS.wall, BERLIN_REFS.ortsteile], bwo: () => BELFAST_OLD_WARD_REFS, hwp: () => HADRIAN_PARISH_REFS, hwg: () => POPCHANGE_REFS, hw: () => HADRIAN_REFS, bw: () => BELFAST_WARD_REFS, sa: () => NISRA_SA_REFS, dz: () => NISRA_DZ_REFS, us: () => US_ACS_REFS, county: () => US_RELIGION_REFS, mxageb: () => [...MX_AGEB_REFS, ...MX_REFS] };
 let layerCompare = null;
 function themeValueText(th, v) {
   if (v == null) return "not available";
@@ -2395,7 +2501,7 @@ function openLayerCompare(region, playSeries) {
   box.innerHTML = `<div class="lc-bar">
       <strong>Compare themes side by side</strong>
       <label>Maps <select class="lc-count">${[1, 2, 3, 4].map((n) => `<option${n === (playSeries ? 1 : 2) ? " selected" : ""}>${n}</option>`).join("")}</select></label>
-      <span class="lc-hint">The maps move together. Hover or tap an area to read its value; the black lines are the walls. Layers with several years have a ▶ button: the colours fade from one census to the next, the year counts up, and walls appear in the year they were built (walls with no known date are always shown).</span>
+      <span class="lc-hint">The maps move together. Hover or tap an area to read its value; the black lines are the walls. Layers with several years have a ▶ button: the colours fade from one census to the next, the year counts up, walls appear in the year they were built (walls with no known date are always shown), and walls already taken down show as dashed lines.</span>
       <button type="button" class="lc-close" aria-label="Close the side-by-side maps">×</button>
     </div>
     <div class="lc-grid"></div>
@@ -2472,7 +2578,7 @@ function setComparePanels(n) {
 }
 // Play over time: a continuous clock runs from the first census to the last. Between two censuses each area's colour
 // fades from one census's class to the next (a visual blend, not an estimate), the year counter runs year by year,
-// and walls appear in the year they were built (walls with no known date are always shown).
+// walls appear in the year they were built (walls with no known date are always shown), and walls already taken down show as dashed lines.
 const yearNum = (y) => { const m = String(y).match(/\d{4}/g); return m ? Number(m[m.length - 1]) : null; };
 const themeYear = (th) => (th.yearN != null ? th.yearN : yearNum(th.year));
 const PLAY_MS_PER_GAP = 2600, PLAY_HOLD_MS = 700, PLAY_TICK = 50;
@@ -2486,8 +2592,10 @@ function setPanelWalls(panel, year) {
   if (!panel.walls) return;
   panel.walls.eachLayer((l) => {
     const p = l.feature.properties;
-    const on = year == null || ((p.built == null || p.built <= year) && !(p.removed && p.removed <= year));
-    l.setStyle({ opacity: on ? 0.95 : 0, fillOpacity: on ? 1 : 0 });
+    const built = year == null || p.built == null || p.built <= year, gone = year != null && p.removed && p.removed <= year;
+    // A wall already taken down stays visible as a faint dashed line, so the former line can be read on later maps
+    if (built && gone) l.setStyle({ opacity: 0.55, fillOpacity: 0, dashArray: "4 4" });
+    else l.setStyle({ opacity: built ? 0.95 : 0, fillOpacity: built ? 1 : 0, dashArray: null });
   });
 }
 function stopPlay(panel) {
@@ -2629,7 +2737,7 @@ function cityRegion(meta) {
   if (REGIONS.mx.bounds.contains([meta.lat, meta.lon]) && /Mexico/.test(meta.country || "")) return "mx";
   return null;
 }
-const wallRegion = (p) => (/^Hadrian's Wall$/.test(p.name || "") ? ["hw"] : /Northern Ireland/.test(p.countries || "") ? ["ni"] : /United States/.test(p.countries || "") && /Mexico/.test(p.countries || "") ? ["us", "mx"] : null);
+const wallRegion = (p) => (/^Hadrian's Wall$/.test(p.name || "") ? ["hw"] : /^Berlin Wall/.test(p.name || "") ? ["be"] : /Northern Ireland/.test(p.countries || "") ? ["ni"] : /United States/.test(p.countries || "") && /Mexico/.test(p.countries || "") ? ["us", "mx"] : null);
 
 // A prominent "play over time" button near the top of the cards whose census maps cover several years
 const PLAY_BUTTONS = {
@@ -2637,6 +2745,7 @@ const PLAY_BUTTONS = {
   hwp: ["hw", "hwp_cross", "Play the parish maps over time, 1851–1921"],
   belfast: ["ni", "bw_cath_share", "Play Belfast's census maps over time, 1971–2021"],
   us: ["us", "us_hisp", "Play the census tract maps over time, 1990–2024"],
+  be: ["be", "bec_kiez", "Play the Berlin crime maps over time, 2016–2025"],
 };
 function playButtonHtml(key) {
   const b = PLAY_BUTTONS[key];
@@ -2707,6 +2816,7 @@ function popupHtml(p) {
     ${wallRegion(p) && wallRegion(p)[0] === "ni" ? niJobsHtml(/Belfast/.test(p.countries || "")) : ""}
     ${p.name === "Hadrian's Wall" ? hadrianSidesHtml() + hadrianGridHtml() + hadrianBirthHtml() + oecdRegionsHtml("hadrian") : ""}
     ${/Evros|Meriç/.test(p.name || "") ? evrosAsylumHtml() + oecdRegionsHtml("evros") : ""}
+    ${p.name === "Berlin Wall" ? berlinSidesHtml() : ""}
     ${/^Calais port/.test(p.name || "") ? channelHtml() : ""}
     ${p.effectiveness ? single("Does it work? Stated aims and evidence", p.effectiveness) : ""}
     ${/Gaza/.test(p.countries || "") ? `<button type="button" class="compare-btn compare-maps-btn" data-show-crossings>Show the Gaza crossing points on the map</button>` : ""}
