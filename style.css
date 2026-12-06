@@ -617,6 +617,36 @@ input:focus-visible {
 @media (max-width: 700px) {
   .info-card { width: calc(100vw - 40px); }
 }
+/* Phones (same rule as the Paris risk map): the card is a section under the map, which shrinks; nothing covers the map */
+@media (max-width: 700px) {
+  body:has(.info-card.sheet:not([hidden])) #map {
+    height: calc(55vh - 9px);
+    height: calc(55svh - 9px);
+  }
+  .info-card.sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    width: auto !important;
+    max-width: none !important;
+    height: 45vh;
+    height: 45svh;
+    max-height: none !important;
+    margin: 0;
+    padding: 10px 14px 14px;
+    border-radius: 0;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+    font-size: 13px;
+  }
+  :root[data-theme="dark"] .info-card.sheet { background: var(--panel); }
+  .info-card.sheet .info-close { width: 30px; height: 30px; margin: 0; }
+}
 /* Comparing two cities */
 .info-card.compare-card { width: min(640px, calc(100vw - 40px)); }
 .info-card.compare-card.compare-3 { width: min(900px, calc(100vw - 40px)); }

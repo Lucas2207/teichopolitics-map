@@ -1047,9 +1047,33 @@ infoBody.addEventListener("change", (e) => {
   }
 });
 
+// Phones (same rule as the Paris risk map): the card opens in a section under the map, and the map
+// shrinks above it instead of being covered. On larger screens it stays docked under the layer box.
+const SHEET_QUERY = window.matchMedia("(max-width: 700px)");
+let lastTap = null; // where the map was last tapped, to keep that point in view when the map shrinks
+map.on("preclick", (e) => { lastTap = { at: e.latlng, time: Date.now() }; });
+function placeInfoCard() {
+  const card = infoCard.getContainer();
+  const sheet = SHEET_QUERY.matches;
+  card.classList.toggle("sheet", sheet);
+  const home = sheet ? document.body : map._controlCorners.topright;
+  if (card.parentNode !== home) home.appendChild(card);
+  if (sheet) card.style.maxHeight = card.style.maxWidth = "";
+  map.invalidateSize({ pan: false });
+}
+// The map frame changed height (card opened or closed on a phone): redraw it, keeping the tapped point in view
+function resizeForSheet() {
+  if (!SHEET_QUERY.matches) return;
+  map.invalidateSize({ pan: false });
+  const card = infoCard.getContainer();
+  if (!card.hidden && lastTap && Date.now() - lastTap.time < 1000) map.panInside(lastTap.at, { padding: [40, 40] });
+}
+SHEET_QUERY.addEventListener("change", placeInfoCard);
+placeInfoCard();
+
 function fitInfoCard() {
   const card = infoCard.getContainer();
-  if (!card || card.hidden) return;
+  if (!card || card.hidden || SHEET_QUERY.matches) return;
   const mapBox = map.getContainer().getBoundingClientRect();
   const cardTop = card.getBoundingClientRect().top;
   // From the card's top to the bottom of the map frame, less a margin
@@ -1061,14 +1085,19 @@ function showInfoCard(html, extraClass) {
   const card = infoCard.getContainer();
   compareFrom = null;
   infoBody.innerHTML = html;
-  card.className = "info-card leaflet-control" + (extraClass ? " " + extraClass : "");
+  card.className = "info-card leaflet-control" + (extraClass ? " " + extraClass : "") + (SHEET_QUERY.matches ? " sheet" : "");
   card.hidden = false;
   fitInfoCard();
   infoBody.scrollTop = 0;
+  card.scrollTop = 0;
+  resizeForSheet();
 }
 function closeInfoCard() {
-  infoCard.getContainer().hidden = true;
+  const card = infoCard.getContainer();
   compareFrom = null;
+  if (card.hidden) return;
+  card.hidden = true;
+  resizeForSheet();
 }
 window.addEventListener("resize", fitInfoCard);
 // Opening or closing a section changes nothing in the card's frame; the content scrolls
@@ -2925,8 +2954,9 @@ fetch("data/barriers.geojson")
           yearInput.value = p.built != null ? p.built : yearInput.max;
           update();
         }
-        map.fitBounds(layer.getBounds(), { maxZoom: 10, padding: [40, 40] });
+        // Card first: on phones it shrinks the map, and the fit is then made in the smaller map
         showInfoCard(popupHtml(p));
+        map.fitBounds(layer.getBounds(), { maxZoom: 10, padding: [40, 40] });
         document.body.classList.remove("panel-open");
       });
       const ongoing = /^Under construction/.test(p.status || "");
