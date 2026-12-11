@@ -4,8 +4,8 @@
 "value": 22539188
 },
 "Berlin Wall|cost_eur_current": {
-"month": "2026-09",
-"value": 20652923
+"month": "2026-10",
+"value": 20744001
 },
 "Berlin Wall|cost": {
 "month": "2026-09",
@@ -20,8 +20,8 @@
 "value": 1741155215
 },
 "India–Bangladesh border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 1264894972
+"month": "2026-10",
+"value": 1270473073
 },
 "Ceuta border fence|cost": {
 "month": "2026-09",
@@ -36,12 +36,12 @@
 "value": 10074038
 },
 "Ceuta border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 8842088
+"month": "2026-10",
+"value": 8881081
 },
 "US–Mexico border barrier|cost": {
-"month": "2026-09",
-"text": "≈ $48.72 billion / ≈ €44.64 billion in September 2026 prices. Original: Program appropriation of $46.55 billion (Public Law 119-21, through Sept 2029), covering barriers, cameras, sensors, roads and maintenance. Per-mile figures: CBP's older estimate about $6.5 million per mile; recent contracts reported near $20 million per mile (not official). [2025 appropriation (year of the law)]"
+"month": "2026-10",
+"text": "≈ $48.80 billion / ≈ €44.84 billion in October 2026 prices. Original: Program appropriation of $46.55 billion (Public Law 119-21, through Sept 2029), covering barriers, cameras, sensors, roads and maintenance. Per-mile figures: CBP's older estimate about $6.5 million per mile; recent contracts reported near $20 million per mile (not official). [2025 appropriation (year of the law)]"
 },
 "US–Mexico border barrier|maintenance_cost": {
 "month": "2026-09",
@@ -52,28 +52,28 @@
 "value": 48718428418
 },
 "US–Mexico border barrier|cost_eur_current": {
-"month": "2026-09",
-"value": 44641268612
+"month": "2026-10",
+"value": 44838133568
 },
 "US–Mexico border barrier|maintenance_usd_current": {
 "month": "2026-09",
 "value": 56391392
 },
 "US–Mexico border barrier|maintenance_eur_current": {
-"month": "2026-09",
-"value": 51672095
+"month": "2026-10",
+"value": 51899965
 },
 "We Build the Wall private wall, Sunland Park|cost": {
-"month": "2026-09",
-"text": "≈ $11.8 million / ≈ €10.9 million in September 2026 prices. Original: about $9 million of We Build the Wall funds (2019) (Powers, 2020)."
+"month": "2026-10",
+"text": "≈ $11.8 million / ≈ €10.9 million in October 2026 prices. Original: about $9 million of We Build the Wall funds (2019) (Powers, 2020)."
 },
 "We Build the Wall private wall, Sunland Park|cost_usd_current": {
 "month": "2026-09",
 "value": 11858304
 },
 "We Build the Wall private wall, Sunland Park|cost_eur_current": {
-"month": "2026-09",
-"value": 10866180
+"month": "2026-10",
+"value": 10914099
 },
 "Fisher Industries private fence, Mission (Rio Grande)|cost": {
 "month": "2026-09",
@@ -84,8 +84,8 @@
 "value": 52094905
 },
 "Fisher Industries private fence, Mission (Rio Grande)|cost_eur_current": {
-"month": "2026-09",
-"value": 47725966
+"month": "2026-10",
+"value": 47936434
 },
 "Melilla border fence|cost": {
 "month": "2026-09",
@@ -100,8 +100,8 @@
 "value": 64393497
 },
 "Melilla border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 47518759
+"month": "2026-10",
+"value": 47728313
 },
 "Greece–Turkey Evros wall (Kastanies–Nea Vyssa, 2012)|cost": {
 "month": "2026-09",
@@ -112,8 +112,8 @@
 "value": 5656466
 },
 "Greece–Turkey Evros wall (Kastanies–Nea Vyssa, 2012)|cost_eur_current": {
-"month": "2026-09",
-"value": 4109246
+"month": "2026-10",
+"value": 4127367
 },
 "Saudi–Iraq border barrier|cost": {
 "month": "2026-09",
@@ -124,8 +124,8 @@
 "value": 1733377437
 },
 "Saudi–Iraq border barrier|cost_eur_current": {
-"month": "2026-09",
-"value": 1181274741
+"month": "2026-10",
+"value": 1186484082
 },
 "Hungary–Serbia border fence|cost": {
 "month": "2026-09",
@@ -136,20 +136,20 @@
 "value": 152676734
 },
 "Hungary–Serbia border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 130003758
+"month": "2026-10",
+"value": 130577066
 },
 "Turkey–Syria border wall|cost": {
-"month": "2026-09",
-"text": "≈ $929.7 million / ≈ €801.6 million in September 2026 prices. Original: Press estimate of about 2 billion lira (about $672 million) including a patrol road. No official total found. [press estimate, 2016]"
+"month": "2026-10",
+"text": "≈ $931.3 million / ≈ €805.1 million in October 2026 prices. Original: Press estimate of about 2 billion lira (about $672 million) including a patrol road. No official total found. [press estimate, 2016]"
 },
 "Turkey–Syria border wall|cost_usd_current": {
 "month": "2026-09",
 "value": 929676893
 },
 "Turkey–Syria border wall|cost_eur_current": {
-"month": "2026-09",
-"value": 801650017
+"month": "2026-10",
+"value": 805185239
 },
 "Poland–Belarus border barrier|cost": {
 "month": "2026-09",
@@ -164,12 +164,12 @@
 "value": 88587888
 },
 "Poland–Belarus border barrier|cost_eur_current": {
-"month": "2026-09",
-"value": 84004091
+"month": "2026-10",
+"value": 84374543
 },
 "Finland–Russia border fence|cost": {
-"month": "2026-09",
-"text": "≈ $421.1 million / ≈ €371.4 million in September 2026 prices. Original: €356 million total (reported September 2026). The 2022 estimate was about €380 million. [reported 2026; treated at 2025 prices]"
+"month": "2026-10",
+"text": "≈ $421.8 million / ≈ €373.0 million in October 2026 prices. Original: €356 million total (reported September 2026). The 2022 estimate was about €380 million. [reported 2026; treated at 2025 prices]"
 },
 "Finland–Russia border fence|maintenance_cost": {
 "month": "2026-09",
@@ -180,28 +180,28 @@
 "value": 421013038
 },
 "Finland–Russia border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 371356671
+"month": "2026-10",
+"value": 372994329
 },
 "Finland–Russia border fence|maintenance_usd_current": {
 "month": "2026-09",
 "value": 2730914
 },
 "Finland–Russia border fence|maintenance_eur_current": {
-"month": "2026-09",
-"value": 2396951
+"month": "2026-10",
+"value": 2407521
 },
 "Israel–Gaza perimeter fence|cost": {
-"month": "2026-09",
-"text": "≈ $1.29 billion / ≈ €1.13 billion in September 2026 prices. Original: Estimated NIS 3–4 billion (about $0.8–1.1 billion) for the fence and underground barrier. Completed December 2021. [midpoint of NIS 3–4 billion; years 2017–2021, assumed 2019]"
+"month": "2026-10",
+"text": "≈ $1.29 billion / ≈ €1.13 billion in October 2026 prices. Original: Estimated NIS 3–4 billion (about $0.8–1.1 billion) for the fence and underground barrier. Completed December 2021. [midpoint of NIS 3–4 billion; years 2017–2021, assumed 2019]"
 },
 "Israel–Gaza perimeter fence|cost_usd_current": {
 "month": "2026-09",
 "value": 1294077448
 },
 "Israel–Gaza perimeter fence|cost_eur_current": {
-"month": "2026-09",
-"value": 1124033026
+"month": "2026-10",
+"value": 1128989935
 },
 "Alliance Avenue interface|cost": {
 "month": "2026-09",
@@ -584,8 +584,8 @@
 "value": 953820
 },
 "Roden Street peaceline|cost_eur_current": {
-"month": "2026-09",
-"value": 873556
+"month": "2026-10",
+"value": 877408
 },
 "Lower Oldpark / Cliftonville peaceline|cost": {
 "month": "2026-09",
@@ -632,8 +632,8 @@
 "value": 1126754
 },
 "Falls and Shankill peaceline|cost_eur_current": {
-"month": "2026-09",
-"value": 1032287
+"month": "2026-10",
+"value": 1036839
 },
 "The Diamond peaceline|cost": {
 "month": "2026-09",
@@ -660,8 +660,8 @@
 "value": 15203070
 },
 "Calais port and Coquelles terminal fencing|cost_eur_current": {
-"month": "2026-09",
-"value": 12945366
+"month": "2026-10",
+"value": 13002454
 },
 "Latvia–Russia border fence|cost": {
 "month": "2026-09",
@@ -676,8 +676,8 @@
 "value": 196315069
 },
 "Latvia–Russia border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 173160695
+"month": "2026-10",
+"value": 173924322
 },
 "Latvia–Belarus border fence|cost": {
 "month": "2026-09",
@@ -688,8 +688,8 @@
 "value": 145732964
 },
 "Latvia–Belarus border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 133536828
+"month": "2026-10",
+"value": 134125716
 },
 "Bulgaria–Turkey border fence|cost": {
 "month": "2026-09",
@@ -700,8 +700,8 @@
 "value": 79402808
 },
 "Bulgaria–Turkey border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 68468156
+"month": "2026-10",
+"value": 68770096
 },
 "India–Pakistan border fence|cost": {
 "month": "2026-09",
@@ -716,56 +716,56 @@
 "text": "≈ $4.2 million / ≈ €3.8 million in September 2026 prices. Original: about €3.6 million (reported, N1; year not given, 2024 assumed). Removal: a four-year €7 million contract for the panel fence (N1, 2024) (≈ $8.2 million / ≈ €7.5 million in September 2026 prices), of which just over €3 million was spent by March 2025 (RTV SLO, 2025) (≈ $3.4 million / ≈ €3.2 million in September 2026 prices). The razor wire is removed by the Slovenian Armed Forces."
 },
 "Pakistan–Afghanistan border barrier|cost": {
-"month": "2026-09",
-"text": "≈ $731.3 million / ≈ €621.4 million in September 2026 prices. Original: $532 million (VOA, 2017); Rs 10 billion for fencing, excluding detection system (The News, 2017)."
+"month": "2026-10",
+"text": "≈ $732.5 million / ≈ €624.1 million in October 2026 prices. Original: $532 million (VOA, 2017); Rs 10 billion for fencing, excluding detection system (The News, 2017)."
 },
 "West Bank barrier (concrete sections)|cost": {
 "month": "2026-09",
 "text": "≈ $4.83 billion / ≈ €4.11 billion in September 2026 prices. Original: About $3.4 billion (2015 estimate); a 2012 estimate gives $2.6 billion for construction. [2015 estimate]"
 },
 "West Bank barrier (concrete sections)|maintenance_cost": {
-"month": "2026-09",
-"text": "≈ $403.8 million / ≈ €343.8 million a year in September 2026 prices. Original: About $260–284 million a year (2012 and 2015 estimates). [2015 estimate a year]"
+"month": "2026-10",
+"text": "≈ $404.5 million / ≈ €345.3 million a year in October 2026 prices. Original: About $260–284 million a year (2012 and 2015 estimates). [2015 estimate a year]"
 },
 "West Bank barrier (concrete sections)|cost_usd_current": {
 "month": "2026-09",
 "value": 4833391697
 },
 "West Bank barrier (concrete sections)|cost_eur_current": {
-"month": "2026-09",
-"value": 4115617779
+"month": "2026-10",
+"value": 4133767373
 },
 "West Bank barrier (concrete sections)|maintenance_usd_current": {
 "month": "2026-09",
 "value": 403730365
 },
 "West Bank barrier (concrete sections)|maintenance_eur_current": {
-"month": "2026-09",
-"value": 343775132
+"month": "2026-10",
+"value": 345291157
 },
 "West Bank barrier (fence sections)|cost": {
 "month": "2026-09",
 "text": "≈ $4.83 billion / ≈ €4.11 billion in September 2026 prices. Original: About $3.4 billion (2015 estimate); a 2012 estimate gives $2.6 billion for construction. [2015 estimate]"
 },
 "West Bank barrier (fence sections)|maintenance_cost": {
-"month": "2026-09",
-"text": "≈ $403.8 million / ≈ €343.8 million a year in September 2026 prices. Original: About $260–284 million a year (2012 and 2015 estimates). [2015 estimate a year]"
+"month": "2026-10",
+"text": "≈ $404.5 million / ≈ €345.3 million a year in October 2026 prices. Original: About $260–284 million a year (2012 and 2015 estimates). [2015 estimate a year]"
 },
 "West Bank barrier (fence sections)|cost_usd_current": {
 "month": "2026-09",
 "value": 4833391697
 },
 "West Bank barrier (fence sections)|cost_eur_current": {
-"month": "2026-09",
-"value": 4115617779
+"month": "2026-10",
+"value": 4133767373
 },
 "West Bank barrier (fence sections)|maintenance_usd_current": {
 "month": "2026-09",
 "value": 403730365
 },
 "West Bank barrier (fence sections)|maintenance_eur_current": {
-"month": "2026-09",
-"value": 343775132
+"month": "2026-10",
+"value": 345291157
 },
 "Greece–Turkey Evros steel fence extension (Psathades–Kornofolia, 2021–2023)|cost": {
 "month": "2026-09",
@@ -784,8 +784,8 @@
 "value": 5585433
 },
 "Lithuania–Russia (Kaliningrad) border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 4751290
+"month": "2026-10",
+"value": 4772243
 },
 "Beitbridge border fence|cost": {
 "month": "2026-09",
@@ -796,8 +796,8 @@
 "value": 3198384
 },
 "Beitbridge border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 2749612
+"month": "2026-10",
+"value": 2761738
 },
 "N2 Edge wall, Cape Town|cost": {
 "month": "2026-09",
@@ -828,60 +828,60 @@
 "text": "Projected: ≈ $1.66 billion / ≈ €1.47 billion in September 2026 prices. Original: NIS 5.5 billion, about $1.71 billion (The New Arab, 2025; Bob, 2026)."
 },
 "US Smart Wall: sections awarded, not started|cost": {
-"month": "2026-09",
-"text": "Provisional: $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme, not these sections alone (Stevenson, 2026)."
+"month": "2026-10",
+"text": "Provisional: $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme, not these sections alone (Stevenson, 2026)."
 },
 "US Smart Wall: sections awarded, not started|planned_budget": {
-"month": "2026-09",
-"text": "$46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole programme"
+"month": "2026-10",
+"text": "$46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole programme"
 },
 "Kelantan–Thailand border wall (Sungai Golok)|cost": {
-"month": "2026-09",
-"text": "Projected: ≈ $766.8 million / ≈ €702.6 million in September 2026 prices; ≈ $366.4 million / ≈ €323.2 million had been allocated in 2025. Original: RM3.04 billion (Abdullah, 2026); RM1.5 billion allocated in 2025 (The Vibes, 2025)."
+"month": "2026-10",
+"text": "Projected: ≈ $768.1 million / ≈ €705.7 million in October 2026 prices; ≈ $367.0 million / ≈ €324.6 million had been allocated in 2025. Original: RM3.04 billion (Abdullah, 2026); RM1.5 billion allocated in 2025 (The Vibes, 2025)."
 },
 "US Smart Wall: Big Bend sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: Del Rio sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: El Centro sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: El Paso sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: Laredo sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: Rio Grande Valley sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: San Diego sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: Tucson sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "US Smart Wall: Yuma sector|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for this sector alone."
 },
 "Estonia–Russia border fence|cost_usd_current": {
 "month": "2026-09",
 "value": 221318583
 },
 "Estonia–Russia border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 201864743
+"month": "2026-10",
+"value": 202754953
 },
 "Estonia–Russia border fence|cost": {
 "month": "2026-09",
@@ -892,28 +892,28 @@
 "value": 80341206
 },
 "Dominican Republic–Haiti border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 73617592
+"month": "2026-10",
+"value": 73942241
 },
 "Dominican Republic–Haiti border fence|cost": {
-"month": "2026-09",
-"text": "≈ $80.3 million / ≈ €73.6 million spent, of ≈ $131.7 million / ≈ €120.6 million allocated, in September 2026 prices. Original: RD$7,300.7 million allocated for 2022–2026, of which RD$4,455.3 million spent (Delgado, 2026). [2022–2026 spending; midpoint 2024 assumed]"
+"month": "2026-10",
+"text": "≈ $80.4 million / ≈ €73.9 million spent, of ≈ $131.9 million / ≈ €121.1 million allocated, in October 2026 prices. Original: RD$7,300.7 million allocated for 2022–2026, of which RD$4,455.3 million spent (Delgado, 2026). [2022–2026 spending; midpoint 2024 assumed]"
 },
 "East Shield (Poland)|cost": {
 "month": "2026-09",
 "text": "Projected: ≈ $2.70 billion / ≈ €2.47 billion or ≈ $4.05 billion / ≈ €3.71 billion in September 2026 prices. Original: 10 billion PLN (about $2.7 billion) or 15 billion PLN, as reported in the same source (Romaniuk, 2026). [programme announced 2024]"
 },
 "US Smart Wall: completed sections|cost": {
-"month": "2026-09",
-"text": "Part of $46.5 billion (≈ $48.67 billion / ≈ €44.59 billion in September 2026 prices) for the whole Smart Wall programme; no figure for these sections alone."
+"month": "2026-10",
+"text": "Part of $46.5 billion (≈ $48.75 billion / ≈ €44.79 billion in October 2026 prices) for the whole Smart Wall programme; no figure for these sections alone."
 },
 "State of Texas border wall|cost_usd_current": {
 "month": "2026-09",
 "value": 3317409739
 },
 "State of Texas border wall|cost_eur_current": {
-"month": "2026-09",
-"value": 3039781537
+"month": "2026-10",
+"value": 3053186767
 },
 "State of Texas border wall|cost": {
 "month": "2026-09",
@@ -928,7 +928,7 @@
 "value": 184284482
 },
 "Lithuania–Belarus border fence|cost_eur_current": {
-"month": "2026-09",
-"value": 174749063
+"month": "2026-10",
+"value": 175519694
 }
 }
